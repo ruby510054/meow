@@ -2,7 +2,7 @@
 
 [中文](README.md) | **English**
 
-A small web page for practicing noticing and expressing your feelings. Pick the feeling closest to how you feel right now, and a cat runs into the meadow outside the window while the sky changes with your mood. There's also a cat in the room that goes about its own day.
+A small web page for practicing noticing and expressing your feelings. Put how you feel right now into your own words, and a cat runs into the meadow outside the window while the sky changes with your mood. There's also a cat in the room that goes about its own day.
 
 Mood Meadow only keeps the last 7 days: the older an entry gets, the fainter its cat becomes in the meadow, and after 7 days it's gone.
 
@@ -43,7 +43,7 @@ Mood Meadow is a small practice tool and can't replace professional help. If you
 ## Features
 
 ### Log your mood
-Start with one of four areas (energy × pleasantness), then write your own word. If nothing comes to mind, open a kind of feeling and browse the ready-made words for reference. "Not sure" or just "Okay" are fine to log too.
+Start with one of four areas (energy × pleasantness), then write your own word and description and tap a spot on the little square. Every entry is your own word, which you can reuse and change later. If nothing comes to mind, open a kind of feeling and browse the ready-made words: tapping one makes its name and description the faint defaults (used if you write nothing) and gives you its accessory; otherwise an accessory from the same kind is drawn for you. "Not sure" or just "Okay" are fine to log too.
 
 ![Logging a mood: pick "Sad" and it starts raining outside](docs/record.png)
 
@@ -65,7 +65,7 @@ There's a cat in the room too, living its own day, with an expression that follo
 ![Two rooms: the pink cottage and the cat café](docs/rooms.png)
 
 ### Go outside, Recent
-From the room you can only watch the meadow through the window; "Go outside" takes you out into it, where you can see and tap the cats up close; "Recent" lets you look back over the last 7 days.
+From the room you can only watch the meadow through the window; "Go outside" takes you out into it, where you can see and tap the cats up close; "Recent" lets you look back over the last 7 days: each entry is a cat sitting at its spot on the four areas.
 
 ![Going outside: the room cat comes along to the meadow](docs/outside.png)
 
@@ -166,9 +166,7 @@ Mood Meadow borrows from the research and ideas below. They informed the design;
 **Ideas behind the design**
 
 - Emotions are constructed with concepts (your own words first; ready-made words are just references): Barrett, L. F. (2017). The theory of constructed emotion: An active inference account of interoception and categorization. *Social Cognitive and Affective Neuroscience, 12*(1), 1–23. https://doi.org/10.1093/scan/nsw154
-- Externalizing: you are not your feeling ("seeing": a named feeling becomes a cat): White, M., & Epston, D. (1990). *Narrative means to therapeutic ends.* W. W. Norton.
-- Acceptance: staying with a feeling instead of rushing to change it ("staying"): Hayes, S. C., Strosahl, K. D., & Wilson, K. G. (2012). *Acceptance and commitment therapy: The process and practice of mindful change* (2nd ed.). Guilford Press.
-- Systems: influencing each other through relationships (the cats and animals in the meadow): Bateson, G. (1972). *Steps to an ecology of mind.* Chandler.
+- Systems (the cats and animals in the meadow): Bateson, G. (1972). *Steps to an ecology of mind.* Chandler.
 
 ## Credits
 

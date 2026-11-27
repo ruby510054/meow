@@ -366,7 +366,7 @@
   @keyframes bob { to { transform: translateY(-1.5px); } }
   .cat .eyes { transform-box: fill-box; transform-origin: center; animation: blink 5s infinite; }
   @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
-  .cat .closed, .cat .tongue, .cat .lick-paw { display: none; }
+  .cat .closed, .cat .tongue { display: none; }
   .cat.sleep .eyes { display: none; }
   .cat.sleep .closed { display: inline; }
 
@@ -380,19 +380,12 @@
   .cat.leap .leg.a { transform: rotate(-28deg); }
   .cat.leap .leg.b { transform: rotate(28deg); }
   .cat.leap .tail { animation: none; transform: rotate(-18deg); }
-  .cat.sit .p-sit, .cat.groom .p-sit { opacity: 1; }
+  .cat.sit .p-sit { opacity: 1; }
   .cat.loaf .p-loaf, .cat.sleep .p-loaf, .cat.roll .p-loaf { opacity: 1; }
   .cat .head { transition: transform .35s; transform-origin: 100px 42px; }
   .cat.sit .head { transform: translate(-10px, -6px); }
   .cat.loaf .head, .cat.roll .head { transform: translate(-4px, 14px); }
   .cat.sleep .head { transform: translate(-4px, 18px) rotate(10deg); }
-  .cat.groom .head { animation: lick .45s ease-in-out infinite alternate; }
-  @keyframes lick { from { transform: translate(-9px, -3px) rotate(15deg); } to { transform: translate(-9px, -1px) rotate(21deg); } }
-  .cat.groom .lick-paw { display: inline; animation: paw .45s ease-in-out infinite alternate; }
-  .cat.groom .tongue { display: inline; }
-  .cat.groom .eyes { display: none; }
-  .cat.groom .closed { display: inline; }
-  @keyframes paw { to { transform: rotate(-7deg); } }
   .cat.hop .hopper { animation: hop .7s ease-out; }
   .cat.bouncy .hopper { animation: bouncy 2.2s ease-out infinite; }
   @keyframes bouncy { 0%, 45%, 100% { transform: none; } 15% { transform: translateY(-14%) rotate(-5deg); } 30% { transform: translateY(0) rotate(2deg); } }
@@ -618,7 +611,6 @@
   .pad-dot[hidden] { display: none; }
   .pad-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; width: 100%; margin: 4px 0; }
   .pad-hint { font-size: 12px; color: var(--muted); }
-  .mine-fam .emo-chip.add-word { border-style: solid; color: var(--ink); background: color-mix(in srgb, var(--q) 22%, var(--card)); font-weight: 600; }
   .fam.mine-fam { padding-bottom: 6px; border-bottom: 1.5px dashed color-mix(in srgb, var(--line) 50%, transparent); margin-bottom: 4px; }
   .fam-chip.has:not(.on) { border-style: solid; font-weight: 600; }
   .chips.words { margin-top: 6px; padding: 6px 0 0 10px; border-left: 2px solid color-mix(in srgb, var(--line) 45%, transparent); }
@@ -626,14 +618,24 @@
   .add-fam.need { animation: needfam .5s; }
   @keyframes needfam { 0%, 100% { transform: none; } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
   .hide-word { font: inherit; font-size: 12px; color: var(--muted); background: none; border: 0; text-decoration: underline; cursor: pointer; padding: 0 2px; }
-  .acc-preview { display: flex; align-items: center; gap: 10px; margin: -2px 0 12px; font-size: 14px; }
+  .acc-preview { display: flex; align-items: center; gap: 10px; width: 100%; font-size: 14px; }
   .acc-preview[hidden] { display: none; }
   .acc-preview > svg { width: 52px; height: 52px; flex-shrink: 0; }
   .acc-preview span { flex: 1; }
   .emo-desc { min-height: 1.5em; margin: 10px 0 0; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
   .rec .tags { color: var(--muted); font-size: 12.5px; }
-  .mood-bar { display: flex; height: 12px; border: 1.5px solid var(--line); border-radius: 999px; overflow: hidden; margin-top: 16px; }
-  .mood-bar span { display: block; height: 100%; }
+  .mood-map { position: relative; width: 100%; aspect-ratio: 4 / 3; max-height: 320px; margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+    border: 1.5px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--card); }
+  .mood-map > i { opacity: .3; }
+  .mood-map > i:nth-child(1) { border-right: 1.5px dashed color-mix(in srgb, var(--line) 45%, transparent); border-bottom: 1.5px dashed color-mix(in srgb, var(--line) 45%, transparent); }
+  .mood-map > i:nth-child(4) { border-left: 1.5px dashed color-mix(in srgb, var(--line) 45%, transparent); border-top: 1.5px dashed color-mix(in srgb, var(--line) 45%, transparent); margin: -1.5px 0 0 -1.5px; }
+  .mood-map .pl { position: absolute; font-size: 11px; color: var(--muted); pointer-events: none; white-space: nowrap; }
+  .mood-map .pl.t { top: 4px; left: 50%; transform: translateX(-50%); } .mood-map .pl.b { bottom: 4px; left: 50%; transform: translateX(-50%); }
+  .mood-map .pl.l { left: 6px; top: 50%; transform: translateY(-50%); } .mood-map .pl.r { right: 6px; top: 50%; transform: translateY(-50%); }
+  .mm-cat { position: absolute; width: 48px; height: 48px; margin: -24px 0 0 -24px; padding: 0; border: 0; background: none; cursor: pointer; transition: transform .15s; }
+  .mm-cat svg { width: 100%; height: 100%; display: block; }
+  .mm-cat:hover, .mm-cat:focus-visible { transform: scale(1.25); opacity: 1 !important; z-index: 2; }
+  .mm-cat:focus-visible { outline: 2px dashed var(--line); outline-offset: 2px; border-radius: 50%; }
   .month-total { margin: 14px 0 0; font-size: 14px; }
   .month-total b { color: color-mix(in srgb, var(--accent) 55%, var(--ink)); font-size: 16px; }
   .mood-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 6px 0 10px; font-size: 12.5px; color: var(--muted); }
@@ -1035,7 +1037,6 @@
       <h2>現在的心情</h2>
       <p class="hint" id="hint"></p>
       <div id="picker"></div>
-      <div class="acc-preview" id="accPreview" hidden></div>
       <textarea id="text" placeholder="寫一點什麼（可以不寫）"></textarea>
       <button class="save" id="save">記錄下來 <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M3.2 12 C6 7.2 12 7 15.6 10.8 L19.8 7.8 V16.2 L15.6 13.2 C12 17 6 16.8 3.2 12Z"/><circle class="k" cx="7.6" cy="11.2" r="1"/></svg></button>
       <div class="today" id="today"></div>
@@ -1348,6 +1349,8 @@ const MEOW_CLIPS = [
 // 畫面上的中文照這張對照表換成英文；之後才出現的字（對話、日曆…）也會自動換。
 // 情緒詞的英文直接用 mood.json 裡的 label.en；你自己寫的心情內容不會被翻譯。
 const EN = {
+  "這七天的心情位置": "Where your feelings sat these 7 days",
+"再加一個": "Add another",
   "蝴蝶！": "A butterfly!", "飛走了～": "It flew off~", "有蝴蝶": "A butterfly", "蝴蝶停在花上": "A butterfly on a flower", "蝴蝶飛走了": "The butterfly flew away",
   "小紙箱": "Little box",
   "心裡不太痛快": "Not quite pleased",
@@ -1782,7 +1785,7 @@ const EN = {
   "不再顯示這個詞": "Stop showing this word", "房間的貓": "Room cat", "房間的貓和設定也一起重設（花色、自己的情緒詞、便條紙、主題色、窗簾、音樂、音效和語言）": "Also reset the room cat and settings (coat, your own feeling words, sticky notes, colors, curtains, music, sound and language)", "房間裡的貓": "The cat in the room", "牠會在房間裡自己活動，表情跟著現在的情緒。": "It wanders around the room on its own; its face follows the current feeling.",
   "房間的貓和設定也一起重設（花色、主題色、窗簾、音樂、音效和語言）": "Also reset the room cat and settings (name, coat, colors, curtains, music, sound and language)",
   "寫一點什麼（可以不寫）": "Write something (optional)", "發生了什麼事、身體有什麼感覺（可以不寫）": "What happened, how your body feels (optional)",
-  "請先選一個感覺": "Pick a feeling first", "這天沒有記錄": "No entries on this day", "氣到毛都豎起來了": "So mad my fur is standing up", "眼眶濕濕的": "My eyes are a little wet", "好想躲起來…": "I want to hide…", "心裡滿滿的": "My heart feels full",
+  "請先說說現在的感覺": "Say how you feel first", "這天沒有記錄": "No entries on this day", "氣到毛都豎起來了": "So mad my fur is standing up", "眼眶濕濕的": "My eyes are a little wet", "好想躲起來…": "I want to hide…", "心裡滿滿的": "My heart feels full",
   "這個檔案不是心情草原的備份檔": "This file isn't a Mood Meadow backup", "已讀取備份檔，沒有新的記錄": "Backup loaded — no new entries",
   "已清除示範資料": "Demo entries cleared", "已清除所有記錄": "All entries cleared", "記下來了": "Logged",
   "哼，還在氣": "Hmph, still mad", "心裡有一團火": "There's a fire inside me",   "心裡怕怕的…": "I feel scared…", "總覺得會出事": "I feel like something will go wrong", "我有點緊張": "I'm a little nervous",
@@ -1885,17 +1888,17 @@ function tr(s) {
 const INK = "#4a3439";
 const MOODS = {
   happy:   { name: "開心", fur: "#F4B07E", stripe: "#DE8A55", chest: "#FCE6D2", eye: "#8CC46B", tail: "up",
-             acts: { walk: 3, hop: 2, roll: 1.5, sit: 1, groom: 1 }, speed: 55 },
+             acts: { walk: 3, hop: 2, roll: 1.5, sit: 2 }, speed: 55 },
   calm:    { name: "平靜", fur: "#EFE2D0", stripe: "#D9C4A6", chest: "#FBF5EC", eye: "#86BEE0", tail: "up",
-             acts: { walk: 2, sit: 2, loaf: 2, groom: 1.5, sleep: 1 }, speed: 35 },
+             acts: { walk: 2, sit: 3.5, loaf: 2, sleep: 1 }, speed: 35 },
   sad:     { name: "難過", fur: "#AEBBCF", stripe: "#95A4BC", chest: "#CDD6E3", eye: "#A6CF86", tail: "low",
              acts: { loaf: 3, sit: 2, walk: 1, sleep: 1 }, speed: 22 },
   angry:   { name: "生氣", fur: "#57535F", stripe: "#57535F", chest: "#FFFFFF", paw: "#FFFFFF", eye: "#D8E26A", tail: "puff", whisker: "#fff", eyeLine: "#F3EEF5",
-             acts: { walk: 4, hop: 1, sit: 1, groom: .5 }, speed: 70 },
+             acts: { walk: 4, hop: 1, sit: 1.5 }, speed: 70 },
   tired:   { name: "好累", fur: "#F8F5F1", stripe: "#E7E0D6", chest: "#FFFFFF", eye: "#8FC3EA", tail: "low",
              acts: { sleep: 5, loaf: 2, walk: .5 }, speed: 18 },
   anxious: { name: "焦慮", fur: "#FAF2E8", stripe: "#FAF2E8", chest: "#FFFFFF", eye: "#D2B55B", tail: "puff", calico: true,
-             acts: { walk: 4, sit: 1, groom: 1 }, speed: 80 },
+             acts: { walk: 4, sit: 2 }, speed: 80 },
 };
 const CALICO_DARK = "#5A5560", CALICO_ORANGE = "#E9A06A";
 // ---------- 花色：18 種，按情緒家族決定 ----------
@@ -1936,7 +1939,6 @@ const CHUB_HEAD = "translate(0 7) translate(100 58) scale(1.16) translate(-100 -
 const HEAD_POSE = {
   stand: { x: 0, y: 0, r: 0 },
   sit:   { x: -10, y: -6, r: 0 },
-  groom: { x: -9, y: -3, r: 18 },
   loaf:  { x: -4, y: 14, r: 0 },
   sleep: { x: -4, y: 18, r: 10 },
 };
@@ -2028,14 +2030,10 @@ function paw(x, top, color, cls = "", kind = "front", g = 92) {
 }
 // 坐著時的前腳：上粗下細、腳踝收窄、圓胖的腳掌；外框從胸毛下面才開始畫
 function sitPaw(x, top, color, g = 92) {
-  const fill = `M${x - 4.8} ${top + 5} Q${x} ${top - 4} ${x + 4.8} ${top + 5} M${x - 4.8} ${top + 5} C${x - 5.2} ${top + 10} ${x - 3.3} ${g - 12} ${x - 3.6} ${g - 6.2}
-    C${x - 5.6} ${g - 4.8} ${x - 5.4} ${g} ${x - 1.6} ${g} L${x + 3.4} ${g}
-    C${x + 7.4} ${g} ${x + 7.8} ${g - 4.4} ${x + 4.3} ${g - 6.4} C${x + 3.3} ${g - 9.5} ${x + 5.2} ${top + 11} ${x + 4.8} ${top + 5} Z`;
-  const line = `M${x - 5} ${top + 7} C${x - 4.6} ${top + 13} ${x - 3.3} ${g - 12} ${x - 3.6} ${g - 6.2}
-    C${x - 5.6} ${g - 4.8} ${x - 5.4} ${g} ${x - 1.6} ${g} L${x + 3.4} ${g}
-    C${x + 7.4} ${g} ${x + 7.8} ${g - 4.4} ${x + 4.3} ${g - 6.4} C${x + 3.3} ${g - 9.5} ${x + 4.8} ${top + 13} ${x + 5} ${top + 7}`;
-  return `<path d="${fill}" fill="${color}" stroke="none"/><path d="${line}" fill="none"/>
-    <path d="M${x + 1.2} ${g} L${x + 1.2} ${g - 2.4} M${x + 4} ${g - .4} L${x + 4} ${g - 2.2}" stroke-width=".9" opacity=".5"/>`;
+  // 坐著的前腳：從胸口直直放下來的圓柱，腳掌圓圓的（上緣埋進胸口，不畫線）
+  const body = `C${x - 4.6} ${top + 8} ${x - 4.4} ${g - 8} ${x - 4.2} ${g - 4.2} C${x - 6} ${g - 3.2} ${x - 5.6} ${g} ${x - 2} ${g} H${x + 3}
+    C${x + 6.6} ${g} ${x + 6.8} ${g - 3.2} ${x + 4.4} ${g - 4.4} C${x + 4.4} ${g - 8} ${x + 4.6} ${top + 8} ${x + 4}`;
+  return `<path d="M${x - 4} ${top} ${body} ${top}Z" fill="${color}" stroke="none"/><path d="M${x - 4.3} ${top + 5} ${body.replace(/^C[^C]*/, m => m)} ${top + 5}" fill="none"/>`;
 }
 
 // 蓬蓬的尾巴，虎斑貓有一圈一圈的條紋
@@ -2066,26 +2064,16 @@ function poseArt(mood, pose, coat = mood) {
     return `<path d="M89 92.5 C98 87 100 73 95 64.5 C91 58 83 55.5 75 57.5 C65 60.5 58 66 55 72 C45 74 39 81 40 87 C41 92 48 93.6 58 93 Z" fill="${m.fur}"/>
       ${m.patches ? `<path d="M58 71 C64 65 73 67 73 74 C68 79 60 78 58 71Z" fill="${m.patches[1]}" stroke="none"/><path d="M46 82 C49 77 56 78 56 84 C52 88 47 87 46 82Z" fill="${m.patches[0]}" stroke="none"/>` : ""}
       ${stripes("M70 60 C71 64 69 67 67 69 M78 58 C79 62 77 65 75 67")}
-      ${sitPaw(82, 76, near)}
+      ${sitPaw(86.6, 74, near, 91.2)}
       ${fluff(88.5, 63, m.chest)}
-      <g class="stay-paw">${sitPaw(90, 77, near)}</g>
-      <g class="tail" style="transform-origin:44px 87px">${tail("M44 86.5 C39 93.4 52 94.8 66 94.2 C74 94 78 93.6 80 92", m, puff)}</g>`;
+      ${sitPaw(89.6, 74, near, 92.6)}
+      <g class="tail" style="transform-origin:44px 87px">${tail("M44 86.5 C39 93.6 52 95.4 66 95 C76 94.8 84 94.6 89 92.6", m, puff)}</g>`;
   }
   return `<path d="M27 86 C25 71 41 61 62 61 C84 61 100 70 100.5 84 C101 90 96.5 93 88 93 L37 93 C30 93 27 91 27 86Z" fill="${m.fur}"/>
     ${m.patches ? `<path d="M43 66 C51 62 59 65 56 73 C50 76 44 73 43 66Z" fill="${m.patches[1]}" stroke="none"/><path d="M70 67 C78 65 85 70 81 77 C75 78 71 74 70 67Z" fill="${m.patches[0]}" stroke="none"/>` : ""}
     ${stripes("M51 63.5 C52 67.5 51 70.5 49 72.5 M61 62 C62 65.5 61 68.5 59 70.5 M71 62.5 C72 66 71 69 69 71")}
-    <g class="tail" style="transform-origin:30px 87px">${tail("M30 86.5 C25 93.4 46 94.8 64 94.6 C72 94.4 77 94 80 92.8", m, puff)}</g>
-    <ellipse cx="87" cy="91.4" rx="5.6" ry="3" fill="${near}"/><ellipse cx="95.4" cy="91" rx="5.6" ry="3" fill="${near}"/>`;
-}
-
-// 理毛時舉起來舔的前腳（畫在頭前面）
-function lickPaw(color) {
-  // 填色往下延伸到胸口裡，外框只畫上半段，看起來像從胸前舉起來
-  const fill = "M77.8 72 C77.8 66 79.5 61.5 82.8 58.2 C82.6 55 84.8 52.2 87.8 52 C91 51.8 93 54.4 92 57.4 C91.2 59.4 89.4 60.4 87.8 61.6 C86 64 85.8 68 86.2 72 Z";
-  const line = "M78.3 64.5 C79 62 80.6 59.8 82.8 58.2 C82.6 55 84.8 52.2 87.8 52 C91 51.8 93 54.4 92 57.4 C91.2 59.4 89.4 60.4 87.8 61.6 C87 62.6 86.5 63.6 86.3 64.5";
-  return `<g class="lick-paw" style="transform-origin:82px 77px"><g transform="translate(0 7)">
-    <path d="${fill}" fill="${color}" stroke="none"/><path d="${line}" fill="none"/>
-    <path d="M89.2 52.2 L88.8 54.2" stroke-width=".9" opacity=".5"/></g></g>`;
+    <ellipse cx="95" cy="89.6" rx="5.2" ry="2.8" fill="${far}"/><ellipse cx="89.4" cy="91.8" rx="5.6" ry="3" fill="${near}"/>
+    <g class="tail" style="transform-origin:30px 87px">${tail("M30 86.5 C26 93.6 46 95 66 94.8 C76 94.6 84 94 90 91.4", m, puff)}</g>`;
 }
 
 function shade(hex) {
@@ -2105,8 +2093,7 @@ function bodySVGRaw(mood, pose, coat = mood, acc = null) {
   const headAttr = pose ? `transform="translate(${hp.x} ${hp.y}) rotate(${hp.r} 100 42)"` : "";
   return `${svgOpen("0 0 130 100")}<g ${ATTRS}>
     <g class="hopper-inner">${poses.map(p => `<g class="pose p-${p}">${poseArt(mood, p, coat)}</g>`).join("")}
-    <g class="head" ${headAttr}><g transform="${CHUB_HEAD}">${headArt(mood, coat, acc)}</g></g>
-    ${poses.includes("sit") ? lickPaw(coatOf(coat).point || coatOf(coat).paw || coatOf(coat).fur) : ""}</g></g></svg>`;
+    <g class="head" ${headAttr}><g transform="${CHUB_HEAD}">${headArt(mood, coat, acc)}</g></g></g></g></svg>`;
 }
 // 小圖示：只有頭
 const headSVG = (...a) => illus(headSVGRaw(...a));
@@ -2519,6 +2506,7 @@ function cleanEntries(raw) {
       if (Array.isArray(r.emo)) rec.emo = r.emo.filter(x => typeof x === "string").slice(0, 10);
       for (const f of ["body", "ctx"]) if (Array.isArray(r[f])) rec[f] = r[f].filter(x => typeof x === "string").slice(0, 20);
       if (Number.isFinite(r.hue)) rec.hue = r.hue;
+      if (typeof r.acc === "string" && ACC[r.acc]) rec.acc = r.acc;
       if (validPt(r.pt)) rec.pt = r.pt.map(n => +(+n).toFixed(2));
       if (r.demo) rec.demo = true;
       return rec;
@@ -2895,7 +2883,6 @@ function persona(entry) {
     sit: 1.2 + 1.6 * (1 - e),
     loaf: 2.6 * (1 - e) * (1.2 - w),
     sleep: Math.max(0, .42 - e) * 11,
-    groom: .4 + 1.4 * (1 - Math.abs(e - .45) * 2),
     hop: Math.max(0, e - .45) * 6 * w,   // 有活力「而且」心情好才會蹦蹦跳跳
     roll: e > .45 && w > .6 ? (w - .6) * 9 : 0,
   };
@@ -2945,7 +2932,7 @@ const PLAY = ["hop", "roll", "spin", "bat", "toball", "totreat", "eat", "chase",
 function actionFace(c) {
   const m = c.mode, base = c.base || c.entry.mood;
   if (PLAY.includes(m) || (m === "approach" && c.act !== "cuddle")) return c.warmth >= .4 ? "happy" : base;
-  if (m === "cuddle" || m === "groom" || (m === "approach" && c.act === "cuddle")) return c.warmth >= .3 ? "calm" : base;
+  if (m === "cuddle" || (m === "approach" && c.act === "cuddle")) return c.warmth >= .3 ? "calm" : base;
   if (m === "hide" || m === "cower" || m === "pace") return "anxious";
   if (m === "edge" || m === "alone") return "sad";
   return base;
@@ -2983,7 +2970,6 @@ function setMode(c, mode) {
   } else if (mode === "sit") c.timer = 2 + Math.random() * 4;
   else if (mode === "sleep") c.timer = 6 + Math.random() * 8;
   else if (mode === "loaf") c.timer = 4 + Math.random() * 5;
-  else if (mode === "groom") c.timer = 3 + Math.random() * 3;
   else if (mode === "hop") c.timer = .75;
   else if (mode === "roll") c.timer = 1.65;
   else if (mode === "spin") c.timer = 1.65;
@@ -3046,7 +3032,7 @@ const pickWeighted = (list, weight) => {
   let r = Math.random() * list.reduce((s, x) => s + weight(x), 0);
   return list.find(x => (r -= weight(x)) <= 0) || list[0];
 };
-const isFree = c => !c.held && !c.partner && !c.wrap && ["sit", "walk", "sleep", "loaf", "groom", "alone"].includes(c.mode);
+const isFree = c => !c.held && !c.partner && !c.wrap && ["sit", "walk", "sleep", "loaf", "alone"].includes(c.mode);
 const mid = (a, b) => (a.x + b.x) / 2 + CAT_W / 2;
 
 function startSocial() {
@@ -3088,7 +3074,7 @@ function pairUp(a, b, act) {
     a.mode = "follow"; a.moving = true; look(a, "walk"); a.timer = 7 + Math.random() * 5;
   } else {
     a.mode = "approach"; look(a, "walk"); a.timer = 15;
-    if (b.mode === "walk" || b.mode === "groom") { b.mode = "sit"; look(b, "sit"); }
+    if (b.mode === "walk") { b.mode = "sit"; look(b, "sit"); }
     b.side = a.x < b.x ? -1 : 1;
   }
   b.timer = 99;
@@ -3115,11 +3101,10 @@ function arrive(a) {
   } else {
     // 依偎：靠在一起一起睡、一起坐，或是幫對方理毛
     const nap = b.mode === "sleep" || [a, b].some(c => c.entry.mood === "tired") || Math.random() < .4;
-    const groom = !nap && Math.random() < .5;
-    a.dir = groom ? (b.x > a.x ? 1 : -1) : b.dir;
+    a.dir = b.dir;
     a.mode = b.mode = "cuddle";
-    look(a, nap ? "sleep" : groom ? "groom" : "sit");
-    look(b, nap ? "sleep" : groom ? "loaf" : "sit");
+    look(a, nap ? "sleep" : "sit");
+    look(b, nap ? "sleep" : "sit");
     a.timer = 7 + Math.random() * 6; a.heartIn = .3;
   }
 }
@@ -4016,7 +4001,7 @@ function renderMeadow(petEnter = false) {
 
 // ---------- 記錄 & 月曆 ----------
 // 心情選單裡每隻貓的動作
-const MOOD_POSE = { happy: "sit bouncy", calm: "groom", sad: "loaf", angry: "walk", tired: "sleep", anxious: "walk" };
+const MOOD_POSE = { happy: "sit bouncy", calm: "sit", sad: "loaf", angry: "walk", tired: "sleep", anxious: "walk" };
 const catHTML = (mood, coat, acc) => `<div class="flip"><div class="hopper">${bodySVG(mood, undefined, coat, acc)}</div></div><div class="zzz">z<small>z</small></div>`;
 
 // ---------- 情緒表（來自 mood.json）----------
@@ -4050,26 +4035,55 @@ QUADS.forEach(q => q.families.forEach(f => {
 const CUSTOM_KEY = "meow-custom-emo";
 let customEmo = [];
 try { customEmo = JSON.parse(localStorage.getItem(CUSTOM_KEY)) || []; } catch (e) {}
-const validCustom = c => c && typeof c.id === "string" && /^c_[\w]+$/.test(c.id) && typeof c.name === "string" && c.name.trim() && EMO[c.family] && EMO[c.family].family === c.family;
+// 自己的詞（c_ 開頭）。從現成的詞「改一改」來的，會帶著那個詞的配件（acc）；自己從頭寫的，配件從同一類裡抽
+// 現成的詞的名字、說明、位置只是預設：改一改就變成一個新的自己的詞，原本的詞還在
+const PRESET = new Set(QUADS.flatMap(q => q.families.flatMap(f => f.emotions.map(e => e.id))));
+const isFam = id => typeof id === "string" && EMO[id]?.family === id;
+const isAcc = id => typeof id === "string" && PRESET.has(id) && !!ACC[id];
 if (!Array.isArray(customEmo)) customEmo = [];
+// 試用版存過「用過的現成詞」：有改過的變成自己的詞，沒改過的就不用留
+customEmo = customEmo.flatMap(c => {
+  if (!c || !PRESET.has(c.id)) return [c];
+  if (!(c.name || typeof c.desc === "string" || c.pt || c.acc || c.family !== EMO[c.id].family)) return [];
+  const e = EMO[c.id];
+  return [{ id: "c_" + c.id + Date.now().toString(36), family: c.family, name: c.name || e.name, desc: c.desc ?? e.desc, pt: c.pt, acc: c.acc || c.id }];
+});
+const validCustom = c => c && typeof c.id === "string" && /^c_[\w]+$/.test(c.id) && typeof c.name === "string" && c.name.trim() && isFam(c.family);
 const cleanCustom = c => ({ id: c.id, family: c.family, name: c.name.trim().slice(0, 8), desc: String(c.desc || "").trim().slice(0, 30), hidden: !!c.hidden,
-  ...(validPt(c.pt) ? { pt: c.pt.map(n => +(+n).toFixed(2)) } : {}) });
+  ...(validPt(c.pt) ? { pt: c.pt.map(n => +(+n).toFixed(2)) } : {}), ...(isAcc(c.acc) ? { acc: c.acc } : {}) });
 customEmo = customEmo.filter(validCustom).map(cleanCustom);
+customEmo = customEmo.filter((c, i) => customEmo.findIndex(x => x.id === c.id) === i);
+const isMine = id => customEmo.some(c => c.id === id && !c.hidden);
 function registerCustom(c) {
   const f = EMO[c.family];
   EMO[c.id] = { id: c.id, name: c.name, desc: c.desc, valence: c.pt ? c.pt[0] : f.valence, arousal: c.pt ? c.pt[1] : f.arousal, family: f.family, familyName: f.familyName,
-    quad: f.quad, color: f.color, face: f.face, custom: true, hidden: c.hidden };
+    quad: f.quad, color: f.color, face: f.face, custom: true, hidden: c.hidden, ...(c.acc ? { acc: c.acc } : {}) };
 }
 const saveCustom = () => { try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(customEmo)); } catch (e) {} };
-function addCustom(family, name, desc, pt) {
+function addCustom(family, name, desc, pt, acc) {
   const c = { id: "c_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), family, name: name.trim().slice(0, 8), desc: desc.trim().slice(0, 30), hidden: false };
   if (validPt(pt)) c.pt = pt.map(n => +n.toFixed(2));
+  if (isAcc(acc)) c.acc = acc;
   customEmo.push(c); registerCustom(c); saveCustom();
   return c.id;
 }
 function hideCustom(id) {
   const c = customEmo.find(x => x.id === id);
   if (c) { c.hidden = true; EMO[id].hidden = true; saveCustom(); }
+}
+// 改自己的詞：名字、說明、位置（從頭寫的詞也可以換類別；配件跟著當初選的詞，不用改）
+function editMine(id, { name, desc, family, pt, acc }) {
+  const c = customEmo.find(x => x.id === id);
+  if (!c) return;
+  if (name?.trim()) c.name = name.trim().slice(0, 8);
+  c.desc = desc.trim().slice(0, 30);
+  if (isAcc(acc)) { c.acc = acc; c.family = EMO[acc].family; }   // 點了現成的詞：配件（和類別）換成它的
+  else if (!c.acc && isFam(family)) c.family = family;
+  if (validPt(pt)) c.pt = pt.map(n => +(+n).toFixed(2));
+  registerCustom(c); saveCustom();
+  // 換了類別，用到這個詞的記錄表情也跟著換
+  for (const list of Object.values(entries)) list.forEach(r => { if (r.emo?.[0] === id) r.mood = EMO[id].face; });
+  persist();
 }
 // 收起來、而且已經沒有記錄用到的詞，就真的刪掉
 {
@@ -4099,7 +4113,18 @@ const emoOf = r => {
 };
 const emoNames = r => emoOf(r).map(id => EMO[id].name).join("・");
 const faceOf = ids => EMO[ids[0]]?.face || "calm";
-const accOf = (r, salt = "") => ({ id: emoOf(r)[0], hue: Number.isFinite(r.hue) ? r.hue : hashHue(salt + (r.t || "") + (r.text || "") + emoOf(r).join()) });
+// 自己寫的詞沒有專屬配件：從同一個家族的配件裡抽一個（記錄裡存著抽到的；舊記錄用內容算出固定的一個）
+const famAccs = fam => Object.keys(ACC).filter(id => EMO[id] && !EMO[id].custom && EMO[id].family === fam);
+// 選了配件的詞就用那個配件；沒選的自己的詞才抽
+const randAcc = id => { const l = EMO[id]?.custom && !EMO[id].acc ? famAccs(EMO[id].family) : []; return l.length ? l[Math.floor(Math.random() * l.length)] : null; };
+const accOf = (r, salt = "") => {
+  const id = emoOf(r)[0], key = salt + (r.t || "") + (r.text || "") + emoOf(r).join();
+  const hue = Number.isFinite(r.hue) ? r.hue : hashHue(key);
+  if (EMO[id]?.acc) return { id: EMO[id].acc, hue };
+  if (!EMO[id]?.custom) return { id, hue };
+  const l = famAccs(EMO[id].family);
+  return { id: l.includes(r.acc) ? r.acc : l.length ? l[hashHue(key + "acc") % l.length] : id, hue };
+};
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
 // 選情緒的元件：先選象限 → 展開家族和情緒詞；可以切換「混合情緒」複選，或「說不上來」
@@ -4134,30 +4159,57 @@ function moodPad({ pt, range = [-1, 1, -1, 1], onMove }) {
   return pad;
 }
 function emotionPicker(root, opts = {}) {
-  // 分層：四個區塊 → 自己的詞（優先）／參考的類別 → 點了類別才出現那一類的詞
-  const blank = () => ({ quad: null, fam: null, multi: false, sel: [], unsure: false, body: [], ctx: [], focus: null, adding: false, addFam: null, pt: null, addPt: null });
+  // 分層：四個區塊 → 寫下這次的詞（一直都在）→ 沒有想法時，點類別看現成的詞
+  // 每一次記錄都是「自己的詞」：現成的詞只是預設（名字、說明、位置），也決定配件
+  // 表單：word = 載入的自己的詞、base = 參考的現成詞、fname/fdesc/fpt = 寫的內容
+  const blankForm = () => ({ word: null, base: null, fname: "", fdesc: "", fpt: null, rand: null });
+  const blank = () => ({ quad: null, fam: null, multi: false, sel: [], unsure: false, body: [], ctx: [], pt: null, ...blankForm() });
   const st = Object.assign(blank(), opts.init || {});
   if (!st.quad && st.sel.length) st.quad = EMO[st.sel[0]]?.quad || null;
-  // 已經選了內建的詞（例如修改舊記錄）：把那一類打開
-  if (!st.fam && st.sel.length && !EMO[st.sel[0]]?.custom) st.fam = EMO[st.sel[0]]?.family || null;
   if (st.sel.length > 1) st.multi = true;
+  // 修改一筆記錄（只有一個詞）：把那個詞放進表單
+  if (!st.multi && st.sel.length === 1 && st.sel[0] !== "okay" && EMO[st.sel[0]]?.quad) {
+    const e = EMO[st.sel[0]];
+    if (e.custom) Object.assign(st, { word: e.id, fname: e.name, fdesc: e.desc || "" });
+    else Object.assign(st, { base: e.id, fam: e.family });
+    st.sel = [];
+  }
   const changed = () => opts.onChange?.(st);
+  const quadCenter = q => { const r = QUAD_RANGE[q]; return [+((r[0] + r[1]) / 2).toFixed(2), +((r[2] + r[3]) / 2).toFixed(2)]; };
+  const ptOf = id => [+EMO[id].valence.toFixed(2), +EMO[id].arousal.toFixed(2)];
+  const formPt = () => st.fpt || (st.base ? ptOf(st.base) : st.word ? ptOf(st.word) : quadCenter(st.quad));
+  // 沒有參考的詞：照點的位置，找這個區塊裡最近的一類（決定花色和表情）
+  const nearFam = pt => {
+    const q = QUADS.find(x => x.id === st.quad);
+    let best = q.families[0].id, d0 = Infinity;
+    q.families.forEach(f => { const e = EMO[f.id], d = (e.valence - pt[0]) ** 2 + (e.arousal - pt[1]) ** 2; if (d < d0) { d0 = d; best = f.id; } });
+    return best;
+  };
+  const formFam = () => st.base ? EMO[st.base].family : st.word ? EMO[st.word].family : nearFam(formPt());
+  const formAcc = () => st.base || EMO[st.word]?.acc || null;   // null = 沒有指定，就用抽到的
+  // 抽一個同一類的配件，先給你看；換了類別才重抽
+  const drawn = () => {
+    const l = famAccs(formFam());
+    if (!l.includes(st.rand)) st.rand = l.length ? l[Math.floor(Math.random() * l.length)] : null;
+    return st.rand;
+  };
+  const accNow = () => formAcc() || drawn();
+  const formName = () => st.fname.trim() || (st.base ? EMO[st.base].name : "");
+  const hasDraft = () => !!st.quad && !st.unsure && !!formName();
+  // 表單變成一個自己的詞（同名、同類、同配件的詞就用原本那個，順便更新說明和位置）
+  function commitForm() {
+    const name = formName().slice(0, 8), desc = st.fdesc.trim() || (st.base ? EMO[st.base].desc : ""), pt = formPt(), fam = formFam(), acc = formAcc();
+    if (st.word && customEmo.some(c => c.id === st.word)) { editMine(st.word, { name, desc, family: fam, pt, acc: st.base }); return st.word; }
+    const same = customEmo.find(c => c.name === name && c.family === fam && (c.acc || null) === acc);
+    if (same) { same.hidden = false; editMine(same.id, { name, desc, family: fam, pt }); return same.id; }
+    return addCustom(fam, name, desc, pt, acc);
+  }
   let descEl;
   const showDesc = id => {
     const e = EMO[id];
     descEl.textContent = e ? `${e.name}${e.desc ? "：" + e.desc : ""}` : defaultDesc();
-    // 選到自己的詞時，可以把它收起來
-    const last = EMO[st.sel.at(-1)];
-    if (!e && last?.custom && !st.unsure) {
-      const hide = el("button", "hide-word", "不再顯示這個詞");
-      hide.onclick = () => { hideCustom(last.id); st.sel = st.sel.filter(x => x !== last.id); render(); changed(); };
-      descEl.append(" ", hide);
-    }
   };
-  const defaultDesc = () => st.unsure ? EMO.unsure.desc
-    : st.sel.length ? `${EMO[st.sel.at(-1)].name}${EMO[st.sel.at(-1)].desc ? "：" + EMO[st.sel.at(-1)].desc : ""}`
-    : st.quad ? (st.multi ? "可以選好幾個" : "")
-    : "";
+  const defaultDesc = () => st.unsure ? EMO.unsure.desc : st.quad && st.multi ? "可以選好幾個" : "";
   const toggleIn = (list, v) => list.includes(v) ? list.splice(list.indexOf(v), 1) : list.push(v);
 
   function render() {
@@ -4176,7 +4228,8 @@ function emotionPicker(root, opts = {}) {
       b.innerHTML = `${pic}<b></b><small></small>`;
       b.querySelector(":scope > b").textContent = q.label.zh;
       b.querySelector(":scope > small").remove();   // 類別點進去才看得到，這裡不列出來（字少一點）
-      b.onclick = () => { if (st.quad !== q.id) { st.fam = null; st.adding = false; st.addFam = null; st.addPt = null; } st.quad = q.id; st.unsure = false; render(); changed(); };
+      b.onclick = () => { if (st.quad !== q.id) { st.fam = null; Object.assign(st, blankForm()); } st.quad = q.id; st.unsure = false;
+        if (!st.multi) st.sel = st.sel.filter(x => x !== "okay"); render(); changed(); };
       quads.append(b);
     });
     root.append(quads);
@@ -4207,7 +4260,7 @@ function emotionPicker(root, opts = {}) {
     okay.setAttribute("aria-pressed", okayOn);
     okay.onclick = () => {
       st.unsure = false;
-      if (st.multi) toggleIn(st.sel, "okay"); else st.sel = okayOn ? [] : ["okay"];
+      if (st.multi) toggleIn(st.sel, "okay"); else { st.sel = okayOn ? [] : ["okay"]; if (!okayOn) { st.quad = null; Object.assign(st, blankForm()); } }
       render(); changed();
     };
     sp.append(okay, mixed, unsure);
@@ -4239,71 +4292,74 @@ function emotionPicker(root, opts = {}) {
       root.append(g);
     } else if (st.quad) {
       const q = QUADS.find(x => x.id === st.quad), famIds = q.families.map(f => f.id);
-      const pickWord = (id, on) => { if (st.multi) toggleIn(st.sel, id); else st.sel = on ? [] : [id]; render(); changed(); };
-      const wordChip = (id, label, mine) => {
-        const on = st.sel.includes(id);
-        const c = el("button", "emo-chip" + (mine ? " mine" : "") + (on ? " on" : ""), label);
+      const chip = (id, label, on, cls, onclick) => {
+        const c = el("button", "emo-chip" + cls + (on ? " on" : ""), label);
         c.style.setProperty("--q", q.soft);
         c.setAttribute("aria-pressed", on);
         if (EMO[id]?.desc) c.setAttribute("aria-description", EMO[id].desc);
         c.onmouseenter = c.onfocus = () => showDesc(id);
         c.onmouseleave = c.onblur = () => showDesc(null);
-        c.onclick = () => pickWord(id, on);
+        c.onclick = onclick;
         return c;
       };
-      // 1. 自己的詞：放在最前面，是優先的選擇
-      const mine = el("div", "fam mine-fam");
-      const mc = el("div", "chips");
-      customEmo.filter(c => famIds.includes(c.family) && (!c.hidden || st.sel.includes(c.id))).forEach(cw => mc.append(wordChip(cw.id, cw.name, true)));
-      if (st.adding) {
-        const form = el("div", "word-form");
-        const name = el("input"); name.maxLength = 8; name.placeholder = "情緒詞";
-        const desc = el("input"); desc.maxLength = 30; desc.placeholder = "說明（可以不寫）";
-        // 比較接近哪一類（決定花色和配件）
-        const famRow = el("div", "add-fam");
-        famRow.append(el("span", "pad-hint", "哪一類？"));
-        q.families.forEach(f => {
-          const b = el("button", "emo-chip soft" + (st.addFam === f.id ? " on" : ""), f.label.zh);
-          b.setAttribute("aria-pressed", st.addFam === f.id);
-          b.onclick = () => { st.addFam = f.id; const e = EMO[f.id]; if (!st.addMoved) st.addPt = [+e.valence.toFixed(2), +e.arousal.toFixed(2)]; keep(); render(); changed(); };
-          famRow.append(b);
+      // 1. 自己的詞：點了就放進下面的表單（可以直接改）
+      const mineWords = customEmo.filter(c => famIds.includes(c.family) && !c.hidden);
+      if (mineWords.length) {
+        const mine = el("div", "fam mine-fam");
+        const mc = el("div", "chips");
+        mineWords.forEach(cw => {
+          const on = st.word === cw.id || st.sel.includes(cw.id);
+          mc.append(chip(cw.id, EMO[cw.id].name, on, " mine", () => {
+            if (st.multi && st.sel.includes(cw.id)) st.sel = st.sel.filter(x => x !== cw.id);
+            else if (st.word === cw.id) Object.assign(st, blankForm());
+            else { const e = EMO[cw.id]; Object.assign(st, blankForm(), { word: cw.id, fname: e.name, fdesc: e.desc || "" }); }
+            render(); changed();
+          }));
         });
-        const r = QUAD_RANGE[q.id];
-        if (!st.addPt) st.addPt = [+((r[0] + r[1]) / 2).toFixed(2), +((r[2] + r[3]) / 2).toFixed(2)];
-        const padRow = el("div", "pad-row");
-        padRow.append(moodPad({ pt: st.addPt, range: r, onMove: pt => { st.addPt = pt; st.addMoved = true; changed(); } }));
-        const ok = el("button", "emo-chip on", "加入"), no = el("button", "emo-chip", "取消");
-        ok.style.setProperty("--q", q.soft);
-        // 重畫之前先記住打到一半的字
-        const keep = () => { st.addName = name.value; st.addDesc = desc.value; };
-        name.value = st.addName || ""; desc.value = st.addDesc || "";
-        const done = () => { st.adding = false; st.addFam = null; st.addPt = null; st.addMoved = false; st.addName = st.addDesc = ""; };
-        const add = () => {
-          if (!name.value.trim()) { name.focus(); return; }
-          if (!st.addFam) { famRow.classList.remove("need"); void famRow.offsetWidth; famRow.classList.add("need"); return; }
-          const id = addCustom(st.addFam, name.value, desc.value, st.addPt);
-          if (st.multi) st.sel.push(id); else st.sel = [id];
-          done(); render(); changed();
-        };
-        const cancel = () => { done(); render(); changed(); };
-        ok.onclick = add; no.onclick = cancel;
-        [name, desc].forEach(i => i.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); add(); } if (e.key === "Escape") { e.stopPropagation(); cancel(); } });
-        form.append(name, desc, famRow, padRow, ok, no);
-        mc.append(form);
-        if (!st.addName) setTimeout(() => name.focus(), 0);
-      } else {
-        const plus = el("button", "emo-chip add-word", "＋ 寫下自己的詞");
-        plus.style.setProperty("--q", q.soft);
-        plus.onclick = () => { st.adding = true; st.addFam = st.fam; st.addPt = null; st.addMoved = false; render(); changed(); };
-        mc.append(plus);
+        mine.append(mc);
+        root.append(mine);
       }
-      mine.append(mc);
-      root.append(mine);
-      // 2. 沒有想法的時候：先看類別，點了類別才出現那一類的詞
+      // 2. 這次的詞：一直都在。灰色的字是參考的現成詞（沒寫就用它）
+      const form = el("div", "word-form");
+      const name = el("input"); name.maxLength = 8; name.placeholder = st.base ? EMO[st.base].name : "情緒詞";
+      const desc = el("input"); desc.maxLength = 30; desc.placeholder = st.base ? EMO[st.base].desc || "說明（可以不寫）" : "說明（可以不寫）";
+      name.setAttribute("aria-label", "情緒詞"); desc.setAttribute("aria-label", "說明（可以不寫）");
+      name.value = st.fname; desc.value = st.fdesc;
+      name.oninput = () => { st.fname = name.value; accCell(); changed(); };
+      desc.oninput = () => { st.fdesc = desc.value; };
+      const padRow = el("div", "pad-row");
+      padRow.append(moodPad({ pt: formPt(), range: QUAD_RANGE[q.id], onMove: pt => { st.fpt = pt; accCell(); changed(); } }));
+      // 這次的配件：選了現成的詞就是那個詞的配件（不能換）；沒選就記錄時隨機抽
+      const acc = el("div", "acc-preview");
+      function accCell() {
+        const a = accNow(), fam = formFam(), hue = opts.hue?.() ?? 330;
+        acc.innerHTML = `${headSVG(EMO[fam].face, FAMILY_COAT[fam] || "calm", a ? { id: a, hue } : null)}<span>這次的配件：<b></b></span>`;
+        acc.querySelector("b").textContent = a ? ACC_NAME[a] || "" : "";
+        if (opts.onReroll) {
+          const r = el("button", "special"); r.innerHTML = `${icon("dice")} 換個顏色`;
+          r.onclick = () => { opts.onReroll(); accCell(); };
+          acc.append(r);
+        }
+      }
+      accCell();
+      form.append(name, desc, padRow, acc);
+      if (st.multi) {   // 混合情緒：把這個詞放進清單，再寫下一個
+        const more = el("button", "emo-chip", "再加一個");
+        more.style.setProperty("--q", q.soft);
+        more.onclick = () => { if (!formName()) { name.focus(); return; } st.sel.push(commitForm()); Object.assign(st, blankForm()); render(); changed(); };
+        form.append(more);
+      }
+      if (st.word) {
+        const hide = el("button", "hide-word", "不再顯示這個詞");
+        hide.onclick = () => { hideCustom(st.word); Object.assign(st, blankForm()); render(); changed(); };
+        form.append(hide);
+      }
+      root.append(form);
+      // 3. 沒有想法的時候：先看類別，點了類別才出現那一類的詞；點一個詞，它就是上面的預設
       const ref = el("div", "fam");
       const fc = el("div", "chips");
       q.families.forEach(f => {
-        const on = st.fam === f.id, has = f.emotions.some(e => st.sel.includes(e.id));
+        const on = st.fam === f.id, has = f.emotions.some(e => e.id === st.base);
         const b = el("button", "emo-chip soft fam-chip" + (on ? " on" : "") + (has ? " has" : ""), f.label.zh);
         b.setAttribute("aria-expanded", on);
         b.onclick = () => { st.fam = on ? null : f.id; render(); };
@@ -4313,7 +4369,12 @@ function emotionPicker(root, opts = {}) {
       const f = q.families.find(f => f.id === st.fam);
       if (f) {
         const wc = el("div", "chips words");
-        f.emotions.forEach(e => wc.append(wordChip(e.id, e.label.zh, false)));
+        // 點現成的詞：它的名字、說明變成灰色的預設，配件換成它的（已經寫的字和選的自己的詞都留著）
+        f.emotions.forEach(e => wc.append(chip(e.id, e.label.zh, st.base === e.id, "", () => {
+          st.base = st.base === e.id ? null : e.id;
+          if (!st.word) st.fpt = null;
+          render(); changed();
+        })));
         ref.append(wc);
       }
       root.append(ref);
@@ -4338,7 +4399,13 @@ function emotionPicker(root, opts = {}) {
   render();
   return {
     state: st,
-    ids: () => st.unsure ? ["unsure"] : [...st.sel],
+    // 預覽用（天氣、貓的反應）：還沒變成詞的表單，用參考的詞或最近的那一類代替
+    ids: () => st.unsure ? ["unsure"] : [...st.sel, ...(hasDraft() ? [st.word || st.base || formFam()] : [])],
+    draftPt: () => hasDraft() || (st.quad && !st.unsure && st.fpt) ? formPt() : null,
+    hasDraft,
+    accNow: () => hasDraft() ? accNow() : null,
+    // 記錄的時候：表單變成自己的詞
+    commit: () => st.unsure ? ["unsure"] : [...st.sel, ...(hasDraft() ? [commitForm()] : [])],
     pt: () => st.unsure && validPt(st.pt) ? [...st.pt] : null,
     reset() { Object.assign(st, blank()); render(); },
   };
@@ -4347,25 +4414,17 @@ function emotionPicker(root, opts = {}) {
 // 主畫面的情緒選單
 let pickedEmo = [], pendingHue = randHue(), livePt = null;
 let mainPicker;
-function showAccPreview() {
-  const box = $("accPreview");
-  box.hidden = !pickedEmo.length;
-  if (!pickedEmo.length) return;
-  const acc = { id: pickedEmo[0], hue: pendingHue };
-  box.innerHTML = `${headSVG(picked, emoCoat(pickedEmo[0]), acc)}<span>這次的配件：<b></b></span><button class="special" id="rerollHue">${icon("dice")} 換個顏色</button>`;
-  box.querySelector("b").textContent = accName(acc.id);
-  $("rerollHue").onclick = () => { pendingHue = randHue(); showAccPreview(); drawBuddy(); meow(1.15, .5, .6); };
-}
 function renderMoods() {
   mainPicker = emotionPicker($("picker"), {
     animated: true,
+    hue: () => pendingHue,
+    onReroll: () => { pendingHue = randHue(); drawBuddy(); meow(1.15, .5, .6); },
     onChange: st => {
-      const ids = st.unsure ? ["unsure"] : [...st.sel], before = pickedEmo.join();
-      livePt = st.adding && st.addPt ? st.addPt : st.unsure && st.pt ? st.pt : null;
+      const ids = mainPicker ? mainPicker.ids() : [], before = pickedEmo.join();
+      livePt = st.unsure && st.pt ? st.pt : mainPicker?.draftPt() || null;
       if (ids[0] !== pickedEmo[0]) pendingHue = randHue();   // 換了情緒就抽一個新顏色
       pickedEmo = ids;
       picked = ids.length ? faceOf(ids) : null;
-      showAccPreview();
       updateWeather();
       if (ids.length && ids.join() !== before) buddyReact(picked, ids);
       $("text").placeholder = st.unsure ? "發生了什麼事、身體有什麼感覺（可以不寫）" : "寫一點什麼（可以不寫）";
@@ -4929,7 +4988,7 @@ async function roomLife() {
       const last = (entries[TODAY] || []).at(-1);
       const P = persona({ mood: buddyFace(), emo: pickedEmo.length ? pickedEmo : last ? emoOf(last) : undefined });
       const e = P.energy;
-      const acts = { play: .3 + 3.2 * e * P.warmth, groom: 1.5, walk: .5 + 2 * e, zoom: .4 + 1.6 * e, tail: .6 + e };
+      const acts = { play: .3 + 3.2 * e * P.warmth, walk: .5 + 2 * e, zoom: .4 + 1.6 * e, tail: .6 + e };
       if (S.home) acts.home = 1 + 4 * (1 - e);
       if (S.bed) acts.bed = 1 + 4.5 * (1 - e);
       if (S.sofa) acts.sofa = 2;
@@ -4955,8 +5014,6 @@ async function roomLife() {
       } else if (act === "play") {
         await toFloor(S);
         await rbStay("hop", .75); await rbStay("roll", 1.15); await rbStay("hop", .75); await rbStay("sit", 2);
-      } else if (act === "groom") {
-        await rbStay("groom", 4 + Math.random() * 3);
       } else if (act === "home") {
         // 回書桌下的貓床窩著
         await toFloor(S);
@@ -4971,7 +5028,7 @@ async function roomLife() {
         await rbStay(pick(["sit", "loaf"]), 6 + Math.random() * 6);
       } else {
         await goUp(S, act);
-        await rbStay(act === "bed" ? "sleep" : pick(["loaf", "sit", "groom"]), act === "bed" ? 20 + Math.random() * 20 : 8 + Math.random() * 8);
+        await rbStay(act === "bed" ? "sleep" : pick(["loaf", "sit"]), act === "bed" ? 20 + Math.random() * 20 : 8 + Math.random() * 8);
         if (act === "bed") await rbStay("sit", 1.5);
       }
     }
@@ -5042,8 +5099,8 @@ setInterval(() => {
   if (dockTimer > 0) return;
   const tired = buddyFace() === "tired", home = dockX === 0;
   // 在坐墊上才會趴著睡；走出去的話，偶爾坐一下、理理毛，最後走回坐墊
-  const acts = home ? (tired ? { sleep: 4, loaf: 2, sit: 1, wander: 1 } : { sit: 3, groom: 2, loaf: 2, sleep: 1, wander: 3 + 3 * petEnergy() })
-                    : { sit: 2, groom: 1, wander: 2, home: 2 + (tired ? 3 : 0) };
+  const acts = home ? (tired ? { sleep: 4, loaf: 2, sit: 1, wander: 1 } : { sit: 4, loaf: 3, sleep: 1, wander: 3 + 3 * petEnergy() })
+                    : { sit: 3, wander: 2, home: 2 + (tired ? 3 : 0) };
   let r = Math.random() * Object.values(acts).reduce((a, b) => a + b, 0);
   const act = Object.keys(acts).find(k => (r -= acts[k]) <= 0) || "sit";
   if (act === "wander") { if (dockWalk(-Math.random() * innerWidth)) return; }
@@ -5077,12 +5134,13 @@ $("buddyDlgClose").onclick = () => $("buddyDlg").close();
 
 
 // 這七天：情緒本來就會隨著時間變淡，越早的那天越淡，超過七天就不留了
+$("summary").addEventListener("click", e => { const b = e.target.closest(".mm-cat"); if (b) openDay(b.dataset.day); });
 function renderCal() {
   $("month").textContent = "最近";
   const cal = $("cal");
   cal.innerHTML = "";
   const days = [...Array(KEEP_DAYS)].map((_, i) => new Date(today.getFullYear(), today.getMonth(), today.getDate() - (KEEP_DAYS - 1 - i)));
-  const count = {}, byQuad = {};
+  const count = {}, dots = [];
   let records = 0;
   days.forEach((dt, i) => {
     const key = iso(dt), list = entries[key] || [], mo = dt.getMonth() + 1, d = dt.getDate();
@@ -5100,28 +5158,33 @@ function renderCal() {
     cell.onclick = () => openDay(key);
     cell.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDay(key); } };
     if (list.length) cell.title = list.map(r => `${r.t || ""} ${tr(emoNames(r))}${r.text ? "：" + r.text : ""}`.trim()).join("\n");
-    // count：每個情緒出現幾次；byQuad：照「筆數」算的比例，混合情緒那一筆平均分給裡面的情緒
-    list.forEach(r => {
-      const ids = emoOf(r);
-      ids.forEach(id => {
-        count[id] = (count[id] || 0) + 1;
-        const q = EMO[id].quad || (id === "okay" ? "okay" : "unsure");
-        byQuad[q] = (byQuad[q] || 0) + 1 / ids.length;
-      });
+    // count：每個情緒出現幾次；dots：每一筆在象限圖上的位置（越早的越淡，跟上面的日子一樣）
+    const fade = 1 - (KEEP_DAYS - 1 - i) / (KEEP_DAYS - 1) * .65;
+    list.forEach((r, j) => {
+      emoOf(r).forEach(id => { const n = EMO[id].name; (count[n] ||= [id, 0])[1]++; });   // 同一個名字算在一起（現成的詞和用它記下來的自己的詞）
+      const m = moodPoint(emoOf(r), r.pt);
+      if (m && !m.unsure) dots.push({ key, r, j, m, fade });
       records++;
     });
     cal.appendChild(cell);
   });
-  // 這七天：記了幾次、四個象限的比例（照筆數）、出現過的情緒
-  const parts = [...QUADS.map(q => [q.id, q.label.zh, q.soft]), ["okay", EMO.okay.name, EMO.okay.color], ["unsure", EMO.unsure.name, "#d6c8cc"]].filter(([id]) => byQuad[id]);
-  // 四捨五入後加起來剛好 100%：把差額補給最大的那一塊
-  const pct = Object.fromEntries(parts.map(([id]) => [id, Math.round(byQuad[id] / records * 100)]));
-  if (parts.length) { const diff = 100 - Object.values(pct).reduce((a, b) => a + b, 0), big = parts.reduce((m, [id]) => byQuad[id] > byQuad[m] ? id : m, parts[0][0]); pct[big] += diff; }
-  $("summary").innerHTML = !records ? "" : `<div style="width:100%">
-    <div class="mood-bar" role="img" aria-label="${parts.map(([id, name]) => `${name} ${pct[id]}%`).join("，")}">
-      ${parts.map(([id, name, color]) => `<span style="width:${byQuad[id] / records * 100}%;background:${color}" title="${name} ${pct[id]}%"></span>`).join("")}</div></div>`
-    + Object.entries(count).sort((a, b) => b[1] - a[1])
-      .map(([id, n]) => `<span class="chip">${headSVG(EMO[id].face, emoCoat(id), { id, hue: hashHue(id) })} ${EMO[id].name}${n > 1 ? ` ×${n}` : ""}</span>`).join("");
+  // 這七天的象限圖：每一筆是一隻貓，放在它的位置上（左右是舒不舒服，上下是能量高低）；點了打開那一天
+  const at = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
+  const quadBg = ["high_unpleasant", "high_pleasant", "low_unpleasant", "low_pleasant"].map(id => `<i style="background:${QUADS.find(q => q.id === id).soft}"></i>`).join("");
+  const map = !dots.length ? "" : `<div class="mood-map" role="group" aria-label="這七天的心情位置">${quadBg}
+    <span class="pl t">高能量</span><span class="pl b">低能量</span><span class="pl l">不舒服</span><span class="pl r">舒服</span>
+    ${dots.map(({ key, r, j, m, fade }, k) => {
+      // 差不多一樣的位置：繞著那個點排開，不要疊在一起
+      const near = dots.slice(0, k).filter(o => Math.hypot(o.m.v - m.v, o.m.a - m.a) < .2).length;
+      const ang = near * 2.4 + .6, rad = near ? 7 + near * 1.5 : 0;
+      const x = at((m.v + 1) / 2 * 100 + Math.cos(ang) * rad * .75, 7, 93), y = at((1 - m.a) / 2 * 100 + Math.sin(ang) * rad, 10, 90);
+      const [mo, d] = key.slice(5).split("-").map(Number);
+      return `<button class="mm-cat" data-day="${key}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;opacity:${fade.toFixed(2)}"
+        aria-label="${mo} 月 ${d} 日 ${r.t || ""} ${emoNames(r)}" title="${mo}/${d} ${r.t || ""} ${emoNames(r)}">${headSVG(r.mood, recCoat(r), accOf(r, key))}</button>`;
+    }).join("")}</div>`;
+  $("summary").innerHTML = !records ? "" : map
+    + Object.values(count).sort((a, b) => b[1] - a[1])
+      .map(([id, n]) => `<span class="chip">${headSVG(EMO[id].face, emoCoat(id), { id: EMO[id].acc || id, hue: hashHue(id) })} ${EMO[id].name}${n > 1 ? ` ×${n}` : ""}</span>`).join("");
 }
 
 // ---------- 抽屜：記錄心情、心情日曆 ----------
@@ -5184,16 +5247,19 @@ function editorRow(date, r, i) {
   const ids = r.mood || r.emo ? emoOf(r) : [];
   const pk = emotionPicker(box.querySelector(".pick-here"), {
     compact: true,
-    init: ids[0] === "unsure" ? { unsure: true, body: [...(r.body || [])], ctx: [...(r.ctx || [])], pt: validPt(r.pt) ? [...r.pt] : null } : { sel: ids },
+    hue: () => Number.isFinite(r.hue) ? r.hue : accOf(r, date).hue,
+    init: ids[0] === "unsure" ? { unsure: true, body: [...(r.body || [])], ctx: [...(r.ctx || [])], pt: validPt(r.pt) ? [...r.pt] : null } : { sel: ids, rand: r.acc || null },
   });
-  box.querySelector("input").value = r.t || "";
+  box.querySelector("input[type=time]").value = r.t || "";
   box.querySelector("textarea").value = r.text || "";
   box.querySelector(".cancel").onclick = () => { editing = null; renderDlg(); };
   box.querySelector(".save-edit").onclick = () => {
-    const ids = pk.ids();
-    if (!ids.length) { box.querySelector(".warn").textContent = "請先選一個感覺"; return; }
-    const rec = { emo: ids, mood: faceOf(ids), text: box.querySelector("textarea").value.trim(), t: box.querySelector("input").value,
+    if (!pk.ids().length) { box.querySelector(".warn").textContent = "請先說說現在的感覺"; return; }
+    const shown = pk.accNow(), ids = pk.commit();
+    const rec = { emo: ids, mood: faceOf(ids), text: box.querySelector("textarea").value.trim(), t: box.querySelector("input[type=time]").value,
       hue: Number.isFinite(r.hue) ? r.hue : i === "new" ? randHue() : accOf(r, date).hue };
+    const acc = EMO[ids[0]]?.acc ? null : ids.length === 1 && shown ? shown : randAcc(ids[0]);
+    if (acc) rec.acc = acc;
     if (pk.state.unsure && pk.state.body.length) rec.body = [...pk.state.body];
     if (pk.state.unsure && pk.state.ctx.length) rec.ctx = [...pk.state.ctx];
     if (pk.pt()) rec.pt = pk.pt();
@@ -5281,9 +5347,14 @@ window.addEventListener("focus", checkNewDay);
 
 $("save").onclick = () => {
   checkNewDay();
-  if (!pickedEmo.length) { $("hint").textContent = "請先選一個感覺"; return; }
+  if (!pickedEmo.length || !mainPicker.ids().length) { $("hint").textContent = "請先說說現在的感覺"; return; }
   const st = mainPicker.state;
-  const rec = { emo: [...pickedEmo], mood: picked, text: $("text").value.trim(), t: nowTime(), hue: pendingHue };
+  const shown = mainPicker.accNow(), ids = mainPicker.commit();
+  picked = faceOf(ids);
+  const rec = { emo: ids, mood: picked, text: $("text").value.trim(), t: nowTime(), hue: pendingHue };
+  // 沒有指定配件的詞：用畫面上抽到的那個
+  const acc = EMO[ids[0]]?.acc ? null : ids.length === 1 && shown ? shown : randAcc(ids[0]);
+  if (acc) rec.acc = acc;
   if (st.unsure && st.body.length) rec.body = [...st.body];
   if (st.unsure && st.ctx.length) rec.ctx = [...st.ctx];
   if (mainPicker.pt()) rec.pt = mainPicker.pt();
@@ -5300,7 +5371,6 @@ $("save").onclick = () => {
   buddyHeart();
   picked = null; pickedEmo = []; livePt = null; pendingHue = randHue();
   mainPicker.reset();
-  showAccPreview();
   updateWeather();
   $("text").value = "";
   $("text").placeholder = "寫一點什麼（可以不寫）";
@@ -5612,6 +5682,7 @@ $("importFile").onchange = e => {
         const rec = { mood: face, text: String(r.text || "").slice(0, 500), t: /^\d{2}:\d{2}$/.test(r.t) ? r.t : "" };
         if (ids.length) rec.emo = ids;
         if (Number.isFinite(r.hue)) rec.hue = Math.round(r.hue) % 360;
+        if (typeof r.acc === "string" && ACC[r.acc]) rec.acc = r.acc;
         if (validPt(r.pt)) rec.pt = r.pt.map(n => +(+n).toFixed(2));
         const strs = v => Array.isArray(v) ? v.filter(x => typeof x === "string").map(x => x.slice(0, 20)).slice(0, 20) : [];
         if (strs(r.body).length) rec.body = strs(r.body);

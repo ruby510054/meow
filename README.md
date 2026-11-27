@@ -2,7 +2,7 @@
 
 **中文** | [English](README.en.md)
 
-一個讓人練習覺察和表達情緒的小網頁。選一個最接近現在的感覺，就會有一隻貓咪跑進窗外的草原，天空也會跟著你的心情變天氣。房間裡也有一隻貓，在裡面自己活動。
+一個讓人練習覺察和表達情緒的小網頁。用自己的話說出現在的感覺，就會有一隻貓咪跑進窗外的草原，天空也會跟著你的心情變天氣。房間裡也有一隻貓，在裡面自己活動。
 
 心情草原只留最近七天：越早的記錄，草原上的貓咪身影就越淡，過了七天就不留了。
 
@@ -29,7 +29,7 @@
 ## 有什麼
 
 ### 記錄心情
-先從「能量高低 × 舒不舒服」四個區塊開始，再寫下自己的詞。沒有想法的時候，可以點開類別，參考現成的情緒詞。說不上來、或只是「還好」，也都可以記。
+先從「能量高低 × 舒不舒服」四個區塊開始，再寫下自己的詞和說明，在小方塊上點一個位置。每一次記的都是你自己的詞，之後可以再拿出來用、再改。沒有想法的時候，可以點開類別參考現成的詞：點了，它的名字和說明會變成淡淡的預設（不寫就用它），配件也換成它的；沒點的話，配件從同一類裡抽一個。說不上來、或只是「還好」，也都可以記。
 
 ![記錄心情：選了「難過」，窗外就下起雨來](docs/record.png)
 
@@ -51,7 +51,7 @@
 ![兩種房間：粉色小屋、貓咪咖啡廳](docs/rooms.png)
 
 ### 出門走走、最近
-在房間裡，窗外的草原只能看著；按「出門走走」走到草原上，才能近距離看看、點點那些貓。按「最近」可以回頭看看這七天的心情。
+在房間裡，窗外的草原只能看著；按「出門走走」走到草原上，才能近距離看看、點點那些貓。按「最近」可以回頭看看這七天的心情：每一筆記錄是一隻貓，放在四個區塊上它的位置。
 
 ![出門走走：房間裡的貓也一起到草原上](docs/outside.png)
 
@@ -152,9 +152,7 @@ special_options：mixed（混合情緒）、unsure（說不上來）
 **設計時的思考脈絡**
 
 - 情緒是用概念建構出來的（自己的詞優先，現成的詞只是參考）：Barrett, L. F. (2017). The theory of constructed emotion: An active inference account of interoception and categorization. *Social Cognitive and Affective Neuroscience, 12*(1), 1–23. https://doi.org/10.1093/scan/nsw154
-- 外化：人不等於情緒（「看見」：說出來的情緒變成一隻貓）：White, M., & Epston, D. (1990). *Narrative means to therapeutic ends.* W. W. Norton.
-- 接納：和感覺待在一起，不急著改變它（「待著」）：Hayes, S. C., Strosahl, K. D., & Wilson, K. G. (2012). *Acceptance and commitment therapy: The process and practice of mindful change* (2nd ed.). Guilford Press.
-- 系統：在關係裡互相影響（草原上的貓和小動物）：Bateson, G. (1972). *Steps to an ecology of mind.* Chandler.
+- 系統（草原上的貓和小動物）：Bateson, G. (1972). *Steps to an ecology of mind.* Chandler.
 
 ## 素材來源
 
