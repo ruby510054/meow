@@ -4050,7 +4050,7 @@ customEmo = customEmo.flatMap(c => {
 });
 const validCustom = c => c && typeof c.id === "string" && /^c_[\w]+$/.test(c.id) && typeof c.name === "string" && c.name.trim() && isFam(c.family);
 const cleanCustom = c => ({ id: c.id, family: c.family, name: c.name.trim().slice(0, 8), desc: String(c.desc || "").trim().slice(0, 30), hidden: !!c.hidden,
-  ...(validPt(c.pt) ? { pt: c.pt.map(n => +(+n).toFixed(2)) } : {}), ...(isAcc(c.acc) ? { acc: c.acc } : {}) });
+  ...(validPt(c.pt) ? { pt: c.pt.map(n => +(+n).toFixed(2)) } : {}), ...(isAcc(c.acc) ? { acc: c.acc } : {}), ...(Number.isFinite(c.used) ? { used: c.used } : {}) });
 customEmo = customEmo.filter(validCustom).map(cleanCustom);
 customEmo = customEmo.filter((c, i) => customEmo.findIndex(x => x.id === c.id) === i);
 const isMine = id => customEmo.some(c => c.id === id && !c.hidden);
@@ -4066,6 +4066,16 @@ function addCustom(family, name, desc, pt, acc) {
   if (isAcc(acc)) c.acc = acc;
   customEmo.push(c); registerCustom(c); saveCustom();
   return c.id;
+}
+// 最近用過的自己的詞排在前面
+function markUsed(id) { const c = customEmo.find(x => x.id === id); if (c) { c.used = Date.now(); saveCustom(); } }
+// 還沒記過「最近用過」的舊詞：用記錄裡最後一次出現的時間
+function wordRecency() {
+  const last = {};
+  for (const [date, list] of Object.entries(entries)) list.forEach(r => (r.emo || []).forEach(id => {
+    const t = Date.parse(`${date}T${r.t || "00:00"}`) || 0; if (t > (last[id] || 0)) last[id] = t;
+  }));
+  return c => c.used || last[c.id] || 0;
 }
 function hideCustom(id) {
   const c = customEmo.find(x => x.id === id);
@@ -4197,7 +4207,8 @@ function emotionPicker(root, opts = {}) {
   const formName = () => st.fname.trim() || (st.base ? EMO[st.base].name : "");
   const hasDraft = () => !!st.quad && !st.unsure && !!formName();
   // 表單變成一個自己的詞（同名、同類、同配件的詞就用原本那個，順便更新說明和位置）
-  function commitForm() {
+  function commitForm() { const id = commitWord(); markUsed(id); return id; }
+  function commitWord() {
     const name = formName().slice(0, 8), desc = st.fdesc.trim() || (st.base ? EMO[st.base].desc : ""), pt = formPt(), fam = formFam(), acc = formAcc();
     if (st.word && customEmo.some(c => c.id === st.word)) { editMine(st.word, { name, desc, family: fam, pt, acc: st.base }); return st.word; }
     const same = customEmo.find(c => c.name === name && c.family === fam && (c.acc || null) === acc);
@@ -4303,7 +4314,8 @@ function emotionPicker(root, opts = {}) {
         return c;
       };
       // 1. 自己的詞：點了就放進下面的表單（可以直接改）
-      const mineWords = customEmo.filter(c => famIds.includes(c.family) && !c.hidden);
+      const rec = wordRecency();
+      const mineWords = customEmo.filter(c => famIds.includes(c.family) && !c.hidden).sort((a, b) => rec(b) - rec(a));
       if (mineWords.length) {
         const mine = el("div", "fam mine-fam");
         const mc = el("div", "chips");

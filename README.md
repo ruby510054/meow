@@ -168,7 +168,7 @@ special_options：mixed（混合情緒）、unsure（說不上來）
 
 ## 作者
 
-[@ruby510054](https://github.com/ruby510054)
+[@ruby510054](https://github.com/ruby510054) 與 AI（Claude）共同協作完成。
 
 ## 授權
 

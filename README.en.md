@@ -182,7 +182,7 @@ The font [jf open Huninn](https://github.com/justfont/open-huninn-font) (justfon
 
 ## Author
 
-[@ruby510054](https://github.com/ruby510054)
+Made by [@ruby510054](https://github.com/ruby510054) in collaboration with AI (Claude).
 
 ## License
 
